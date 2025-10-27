@@ -33,7 +33,7 @@ public abstract class AbstractDynamoDbStore {
 
   public static final int DYNAMO_DB_MAX_BATCH_SIZE = 25;  // This limit comes from Amazon Dynamo DB itself. It will reject batch writes larger than this.
 
-  public static final int RESULT_SET_CHUNK_SIZE = 100;
+  public static final int RESULT_SET_CHUNK_SIZE = 500;
 
   private final Logger logger = LoggerFactory.getLogger(getClass());
 

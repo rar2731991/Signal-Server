@@ -41,7 +41,7 @@ import reactor.core.publisher.Mono;
 
 public class MessagesManager {
 
-  private static final int RESULT_SET_CHUNK_SIZE = 100;
+  private static final int RESULT_SET_CHUNK_SIZE = 500;
   final String GET_MESSAGES_FOR_DEVICE_FLUX_NAME = name(MessagesManager.class, "getMessagesForDevice");
 
   private static final Logger logger = LoggerFactory.getLogger(MessagesManager.class);
