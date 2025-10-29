@@ -60,8 +60,10 @@ public abstract class BaseRateLimiters<T extends RateLimiterDescriptor> {
       final FaultTolerantRedisClusterClient cacheCluster,
       final ScheduledExecutorService retryExecutor,
       final Clock clock) {
-    final Supplier<RateLimiterConfig> configResolver =
-        () -> dynamicConfigurationManager.getConfiguration().getLimits().getOrDefault(descriptor.id(), descriptor.defaultConfig());
-    return new DynamicRateLimiter(descriptor.id(), configResolver, validateScript, cacheCluster, retryExecutor, clock);
+    // Create factory with default system metrics
+    final SystemMetrics systemMetrics = new DefaultSystemMetrics();
+    final RateLimiterFactory factory = new RateLimiterFactory(
+        dynamicConfigurationManager, cacheCluster, retryExecutor, clock, systemMetrics);
+    return factory.createRateLimiter(descriptor);
   }
 }
